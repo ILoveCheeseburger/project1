@@ -26,3 +26,12 @@ const fakePhotos = <SkyPhoto>[
     lng: 129.312406,
   ),
 ];
+
+SkyPhoto? findPhotoById(int id) {
+  for (final photo in fakePhotos) {
+    if (photo.id == id) {
+      return photo; // 찾았으면 바로 돌려주고 끝
+    }
+  }
+  return null; // 끝까지 돌았는데 없으면 null
+}
