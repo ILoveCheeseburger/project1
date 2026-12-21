@@ -5,6 +5,9 @@ import 'screens/map_screen.dart';
 import 'screens/profile_screen.dart';
 import 'screens/home_shell.dart';
 
+import 'data/fake_photos.dart';
+import 'screens/photo_detail_screen.dart';
+
 final router = GoRouter(
   initialLocation: '/map',
   routes: [
@@ -37,6 +40,14 @@ final router = GoRouter(
           ],
         ),
       ],
+    ),
+    GoRoute(
+      path: '/photo/:id',
+      builder: (context, state) {
+        final id = int.parse(state.pathParameters['id']!);
+        final photo = fakePhotos.firstWhere((p) => p.id == id);
+        return PhotoDetailScreen(photo: photo);
+      },
     ),
   ],
 );

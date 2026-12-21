@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:go_router/go_router.dart';
 
 import '../map_style.dart';
+import '../data/fake_photos.dart';
 
 class MapScreen extends StatelessWidget {
   const MapScreen({super.key});
@@ -10,6 +12,22 @@ class MapScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const GoogleMap(initialCameraPosition: _korea, style: grayMapStyle);
+    final markers = fakePhotos.map((photo) {
+      return Marker(
+        markerId: MarkerId('${photo.id}'),
+        position: LatLng(photo.lat, photo.lng),
+        infoWindow: InfoWindow(
+          title: photo.placeName,
+          snippet: '눌러서 보기',
+          onTap: () => context.push('/photo/${photo.id}'),
+        ),
+      );
+    }).toSet();
+
+    return GoogleMap(
+      initialCameraPosition: _korea,
+      style: grayMapStyle,
+      markers: markers,
+    );
   }
 }
