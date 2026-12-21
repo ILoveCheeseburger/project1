@@ -44,8 +44,11 @@ final router = GoRouter(
     GoRoute(
       path: '/photo/:id',
       builder: (context, state) {
-        final id = int.parse(state.pathParameters['id']!);
-        final photo = fakePhotos.firstWhere((p) => p.id == id);
+        final id = int.tryParse(state.pathParameters['id'] ?? '');
+        final photo = id == null ? null : findPhotoById(id);
+        if (photo == null) {
+          return const PhotoNotFoundScreen();
+        }
         return PhotoDetailScreen(photo: photo);
       },
     ),

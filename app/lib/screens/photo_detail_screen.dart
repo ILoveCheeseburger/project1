@@ -24,3 +24,15 @@ class PhotoDetailScreen extends StatelessWidget {
     );
   }
 }
+
+class PhotoNotFoundScreen extends StatelessWidget {
+  const PhotoNotFoundScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(),
+      body: const Center(child: Text('사진을 찾을 수 없어요')),
+    );
+  }
+}
